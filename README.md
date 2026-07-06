@@ -5,7 +5,7 @@ This code example demonstrates the transmission of data from memory to memory by
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-ce242541-mdma-memorycopy)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDI1NDEiLCJTcGVjIE51bWJlciI6IjAwMi00MjU0MSIsIkRvYyBUaXRsZSI6IlBETDogTS1ETUEgTWVtb3J5IENvcHkiLCJyaWQiOiJtYXNhaGlkZS5rYXJpbm9AaW5maW5lb24uY29tIiwiRG9jIHZlcnNpb24iOiIxLjEuMCIsIkRvYyBMYW5ndWFnZSI6IkVuZ2xpc2giLCJEb2MgRGl2aXNpb24iOiJNQ0QiLCJEb2MgQlUiOiJBVVRPIiwiRG9jIEZhbWlseSI6IkFVVE8gTUNVIn0=)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDI1NDEiLCJTcGVjIE51bWJlciI6IjAwMi00MjU0MSIsIkRvYyBUaXRsZSI6IlBETDogTS1ETUEgTWVtb3J5IENvcHkiLCJyaWQiOiJtYXNhaGlkZS5rYXJpbm9AaW5maW5lb24uY29tIiwiRG9jIHZlcnNpb24iOiIxLjIuMCIsIkRvYyBMYW5ndWFnZSI6IkVuZ2xpc2giLCJEb2MgRGl2aXNpb24iOiJNQ0QiLCJEb2MgQlUiOiJBVVRPIiwiRG9jIEZhbWlseSI6IkFVVE8gTUNVIn0=)
 
 
 ## Requirements
@@ -298,6 +298,7 @@ Document title: *CE242541* – *PDL: M-DMA Memory Copy*
  ------- | ---------------------
  1.0.0   | New code example
  1.1.0   | Added support for KIT_T2G_B-H-16M_LITE, and updated to support ModusToolbox&trade; v3.7
+ 1.2.0   | Updated design.modus of the KIT_T2G_B-H-16M_LITE and KIT_T2G_C-2D-4M_LITE for addressing CLK warning     |
 <br>
 
 
