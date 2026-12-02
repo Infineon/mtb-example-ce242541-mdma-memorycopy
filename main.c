@@ -49,7 +49,11 @@
 /*------------------------------------------------------Macros-------------------------------------------------------*/
 /*********************************************************************************************************************/
 #define BUFFER_SIZE  (36ul)
+#if defined (CY_IP_M7CPUSS)
 #define DMAC_SW_TRIG (TRIG_OUT_MUX_3_MDMA_TR_IN0)
+#else
+#define DMAC_SW_TRIG (TRIG_OUT_MUX_2_MDMA_TR_IN0)
+#endif
 #define DMAC_INTR (MDMA_IRQ)
 #define GPIO_INTERRUPT_PRIORITY (7u)
 #define DELAY_MS (1)
@@ -72,13 +76,13 @@ static mtb_hal_uart_t               UART_hal_obj;           /** Debug UART HAL o
 /* DMAC Interrupt configuration structure */
 const cy_stc_sysint_t IRQ_CFG =
 {
-    .intrSrc = ((NvicMux4_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | DMAC_INTR),
+    .intrSrc = (cy_sysint_int_src_t)((NvicMux4_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | DMAC_INTR),
     .intrPriority = 0UL
 };
 
 const cy_stc_sysint_t BTN_IRQ_CFG =
 {
-    .intrSrc = ((NvicMux3_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | CYBSP_USER_BTN_IRQ),
+    .intrSrc = (cy_sysint_int_src_t)((NvicMux3_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | CYBSP_USER_BTN_IRQ),
     .intrPriority = GPIO_INTERRUPT_PRIORITY
 };
 
@@ -176,9 +180,10 @@ int main(void)
     /* Enable global interrupts */
     __enable_irq();
 
+#if defined (CY_DEVICE_TVIIBH8M)
     SCB_DisableICache();
     SCB_DisableDCache();
-
+#endif
     /* Debug UART init */
     result = (cy_rslt_t)Cy_SCB_UART_Init(UART_HW, &UART_config, &UART_context);
 
